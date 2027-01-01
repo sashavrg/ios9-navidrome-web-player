@@ -5,15 +5,15 @@ services:
     build: .
     container_name: ios9-web-player
     restart: unless-stopped
-    networks:
-      - npm_proxy
+#    networks:
+#      - npm_proxy
     labels:
-      - "traefik.enable=true"                  # If using Traefik
-      - "nginx.proxy=true"                     # Or your own convention
-    expose:
-      - "80"
+      - "traefik.enable=false"                  # If using Traefik
+      - "nginx.proxy=false"                     # Or your own convention
+    ports:
+      - "4480:80"
 
-networks:
-  npm_proxy:
-    external: true
-    name: nginx-proxy-manager_default
+#networks:
+#  npm_proxy:
+#    external: true
+#    name: nginx-proxy-manager_default
