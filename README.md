@@ -1,47 +1,74 @@
-# Navidrome web Player for Legacy iOS Devices
+# Minimal Navidrome Web Player
 
-a very lightweight, iOS 9-compatible web client for Navidrome/Subsonic servers, designed with a super simple aesthetic and a lot of room for imporvement. Pretty narrow use-case, but if you just found your old ipod touch or just added some web functionalities to your iPod classic and want to put to use that enormous self-hosted music library, this was made with exactly you in mind.
+A simple, black-and-white music player web page for [Navidrome](https://www.navidrome.org/). Built to be super lightweight so it runs on old iPhones and Androids, as well as any modern phone or computer.
 
-## features:
+<p align="center">
+  <img src="screenshot.png" alt="Navidrome Web Player screenshot" width="440">
+</p>
 
-- works on older browsers (including iOS9 Safari)
-- browse and play music from your Navidrome server
-- secure credentials management
-- simple and fast interface
-- playlist management (coming)
+## Features
 
-## quick start:
+- Shuffles and plays your **Liked Songs** from Navidrome
+- Shows the cover art for the current song
+- Saves your shuffle and current song in the URL (`?seed=...&song=...`) so you can bookmark or share where you left off
+- **Reshuffle** button to generate a new shuffle anytime
+- Switch between multiple servers (e.g. home `.local` and public URL) from a dropdown
+- Optional simple password screen (`APP_PASSWORD`)
 
-1. clone the repository
+## Setup
 
-    ```bash
-    git clone https://github.com/sashavrg/ios9-navidrome-web-player.git
-    cd ios9-navidrome-web-player
-    ```
-2. set up configuration
+1. **Download this project**
 
-    - rename config.example.js to config.js
-    - edit with your server details:
+   Download the ZIP from GitHub, or clone it:
 
-    ```javascript
-    var CONFIG = {
-        NAVIDROME_URL: 'https://your-server.duckdns.org',
-        USERNAME: 'your-username',
-        PASSWORD: 'your-password',
-        CLIENT_NAME: 'iPodPlayer'
-    };
-    ```
-3. open in browser
+   ```bash
+   git clone https://github.com/sashavrg/ios9-navidrome-web-player.git
+   cd ios9-navidrome-web-player
+   ```
 
-    - simply open index.html in any modern browser
-    - for iOS 9 devices, host on a web server. I don't know how back with iOS version you can go with this, but 9 is definitely supported (safari-wise).
+2. **Create `config.js`**
 
-## contributing
+   Copy `config.example.js`, rename it to `config.js`, and open it in any text editor:
 
-contribution is more than welcome! please open an issue or pr for bug fixes, new features or improved compatibility.
+   ```javascript
+   var CONFIG = {
+       SERVERS: [
+           { title: 'Home', url: 'http://my-server.local:4533' },
+           { title: 'Public', url: 'https://music.example.com' }
+       ],
+       USERNAME: 'your-username',
+       PASSWORD: 'your-password',
+       CLIENT_NAME: 'iPodPlayer',
+       APP_PASSWORD: 'pass'
+   };
+   ```
 
-## license
+   Leave `APP_PASSWORD` empty (`''`) if you don't want a password prompt.
 
-MIT (sasha vergolini)
+3. **Run it**
 
-Note: This project is not affiliated with Navidrome or Apple. iPod is a trademark of Apple Inc.
+   - **Docker (recommended)**:
+
+     ```bash
+     docker compose up -d --build
+     ```
+
+     Open `http://localhost:4480` (or `http://<your-computer-ip>:4480` on your phone).
+
+   - **Without Docker**:
+
+     ```bash
+     python3 -m http.server 8080
+     ```
+
+     Open `http://<your-computer-ip>:8080` in your browser.
+
+## Contributing
+
+Contributions are welcome — please open an issue or pull request for bug fixes, improvements, or device compatibility updates.
+
+## License
+
+[MIT](LICENSE) (originally by sasha vergolini)
+
+*Not affiliated with Navidrome or Apple Inc.*
